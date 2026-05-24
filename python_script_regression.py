@@ -39,7 +39,7 @@ print("=" * 65)
 coef_df = pd.read_csv(
     # "C:/Users/dskinkys/Desktop/Data science/fda/"
     # "python_functional_data_object/fd_coefficients.csv",
-    "fd_coefficients.csv",
+    "python_functional_data_object/fd_coefficients.csv",
     index_col=0
 )
 countries = coef_df.index.tolist()
@@ -251,7 +251,8 @@ np.random.seed(42)
 n_perm = 1000
 
 def integrated_beta_sq(beta_curve):
-    return np.trapz(beta_curve**2, t)
+    # return np.trapz(beta_curve**2, t)
+    return np.trapezoid(beta_curve**2, t)
 
 obs_stats  = np.array([integrated_beta_sq(Beta_hat[k])
                         for k in range(1, p)])
